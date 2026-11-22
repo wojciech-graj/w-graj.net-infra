@@ -6,6 +6,11 @@ services:
     volumes:
       - ${LETSENCRYPT_DIR}:/letsencrypt
       - /var/run/docker.sock:/var/run/docker.sock:ro
+    environment:
+      - OVH_APPLICATION_KEY=${OVH_APPLICATION_KEY}
+      - OVH_APPLICATION_SECRET=${OVH_APPLICATION_SECRET}
+      - OVH_CONSUMER_KEY=${OVH_CONSUMER_KEY}
+      - OVH_ENDPOINT=${OVH_ENDPOINT}
     ports:
       - '0.0.0.0:80:80'
       - '0.0.0.0:443:443'
@@ -18,8 +23,8 @@ services:
       - --entryPoints.websecure.address=:443
       - --entryPoints.home-assistant.address=:8123
       - --entryPoints.jellyfin.address=:8096
-      - --certificatesresolvers.myresolver.acme.httpchallenge=true
-      - --certificatesresolvers.myresolver.acme.httpchallenge.entrypoint=web
+      - --certificatesresolvers.myresolver.acme.dnschallenge=true
+      - --certificatesresolvers.myresolver.acme.dnschallenge.provider=ovh
       - --certificatesresolvers.myresolver.acme.email=${ACME_EMAIL}
       - --certificatesresolvers.myresolver.acme.storage=/letsencrypt/acme.json
       # - --certificatesresolvers.myresolver.acme.caserver=https://acme-staging-v02.api.letsencrypt.org/directory
