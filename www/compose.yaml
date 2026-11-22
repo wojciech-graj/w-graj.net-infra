@@ -11,11 +11,7 @@ services:
       - OVH_APPLICATION_SECRET=${OVH_APPLICATION_SECRET}
       - OVH_CONSUMER_KEY=${OVH_CONSUMER_KEY}
       - OVH_ENDPOINT=${OVH_ENDPOINT}
-    ports:
-      - '0.0.0.0:80:80'
-      - '0.0.0.0:443:443'
-      - '0.0.0.0:8096:8096'
-      - '0.0.0.0:8123:8123'
+    network_mode: service:wireguard
     command:
       - --providers.docker=true
       - --providers.docker.exposedbydefault=false
@@ -37,20 +33,23 @@ services:
       - ${WG_CONFIG_DIR}:/config
     environment:
       - SERVERURL=${HOST}
-      - PEERS=home
+      - PEERS=home,${PEERS}
+      - ALLOWED_IPS=10.13.13.0/24
     ports:
+      - '0.0.0.0:80:80'
+      - '0.0.0.0:443:443'
       - '0.0.0.0:51820:51820/udp'
     restart: unless-stopped
     labels:
       - traefik.enable=true
       - traefik.http.routers.home-assistant.entrypoints=home-assistant
-      - traefik.http.routers.home-assistant.rule=Host(`${HOST}`)
+      - traefik.http.routers.home-assistant.rule=Host(`home.${HOST}`)
       - traefik.http.routers.home-assistant.service=home-assistant
       - traefik.http.routers.home-assistant.tls.certresolver=myresolver
       - traefik.http.services.home-assistant.loadbalancer.server.port=8123
 
       - traefik.http.routers.jellyfin.entrypoints=jellyfin
-      - traefik.http.routers.jellyfin.rule=Host(`${HOST}`)
+      - traefik.http.routers.jellyfin.rule=Host(`home.${HOST}`)
       - traefik.http.routers.jellyfin.service=jellyfin
       - traefik.http.routers.jellyfin.tls.certresolver=myresolver
       - traefik.http.services.jellyfin.loadbalancer.server.port=8096
