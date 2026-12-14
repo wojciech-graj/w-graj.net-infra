@@ -1,7 +1,7 @@
 FROM debian:trixie-slim AS build
 
-ADD --checksum=sha256:26518e14a3a04100cd76c0d96cab2d1171f36152215edd9790a28d20268200c1 \
- https://github.com/plantuml/plantuml/releases/download/v1.2025.4/plantuml-1.2025.4.jar /usr/share/java/plantuml-1.2025.4.jar
+ADD --checksum=sha256:e9bc9e6b2eb715e8c0c929f3dcb5fc1923be13f37599b09c293c66d354e88686 \
+ https://github.com/plantuml/plantuml/releases/download/v1.2026.10/plantuml-1.2026.10.jar /usr/share/java/plantuml-1.2026.10.jar
 
 ADD https://github.com/wojciech-graj/.emacs.d.git /root/.emacs.d
 
