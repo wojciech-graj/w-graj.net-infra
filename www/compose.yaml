@@ -31,10 +31,6 @@ services:
     image: linuxserver/wireguard:1.0.20260223
     volumes:
       - ${WG_CONFIG_DIR}:/config
-    environment:
-      - SERVERURL=${HOST}
-      - PEERS=home,${PEERS}
-      - ALLOWED_IPS=10.13.13.0/24
     ports:
       - '0.0.0.0:80:80'
       - '0.0.0.0:443:443'
